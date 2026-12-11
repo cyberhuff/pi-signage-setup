@@ -51,6 +51,7 @@ mkdir -p "$HOME/.local/share/signage"
 while true; do
   url=$(head -n 1 "$HOME/.config/signage/url")
   chromium --ozone-platform=wayland \
+    --password-store=basic \
     --user-data-dir="$HOME/.local/share/signage/chromium" \
     --kiosk --no-first-run --no-default-browser-check --noerrdialogs "$url" \
     > "$HOME/.local/share/signage/browser.log" 2>&1 &

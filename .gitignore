@@ -13,3 +13,5 @@ rotation
 *.zip
 __pycache__/
 .DS_Store
+*.log.[0-9]*
+signage-diagnostics-*.txt

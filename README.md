@@ -23,14 +23,14 @@ This command saves any tracked local script edits in Git's local stash, pulls th
 
 ```bash
 cd ~/pi-signage-setup &&
-git stash push -m "Before signage update" &&
+git -c user.name="Signage backup" -c user.email="signage@localhost" stash push -m "Before signage update" &&
 git pull --ff-only &&
 bash setup-signage.sh
 ```
 
 Reboot when prompted. The saved URL and rotation are preserved. Setup also recognizes the original fixed-angle Python helper if a rotation file was never created. If neither contains a rotation, it asks rather than guessing.
 
-Local changes (such as changing the old sleep timer) remain recoverable with `git stash list` / `git stash show -p`. Do not automatically pop that stash: it would reintroduce obsolete rotation code. Untracked files are left alone; Git stops safely if they block an update. If pulling reports a diverged branch or conflict, stop and review it rather than using a force reset.
+The temporary Git identity is used only to create the local backup stash, so no Git account configuration is required on the Pi. Local changes (such as changing the old sleep timer) remain recoverable with `git stash list` / `git stash show -p`. Do not automatically pop that stash: it would reintroduce obsolete rotation code. Untracked files are left alone; Git stops safely if they block an update. If pulling reports a diverged branch or conflict, stop and review it rather than using a force reset.
 
 Setup backs up desktop configuration, previous Kanshi settings, and installed helpers under `~/.config/signage/backup-*`; `pre-setup-*` backups preserve files before raspi-config changes blanking settings. The old 5-second or 30-second rotation launch, legacy kiosk launch, cursor-hiding launch, and conventional standalone Kanshi startup are migrated to one managed session. A separately enabled standard user `kanshi.service`, if present, is disabled. Other desktop startup commands are preserved. Reboot is required for a clean migration from an already running legacy browser.
 
